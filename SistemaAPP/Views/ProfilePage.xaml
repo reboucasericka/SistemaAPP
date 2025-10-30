@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SistemaAPP.ViewModels"
+             x:Class="SistemaAPP.Views.ProfilePage"
+             x:DataType="viewmodels:ProfileViewModel"
+             Title="Perfil"
+             BackgroundColor="#F8F8F8">
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding LoadProfileCommand}">
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="20">
+                
+                <!-- Header -->
+                <StackLayout Spacing="10">
+                    <Label Text="👤 Perfil" 
+                           FontSize="24" 
+                           FontAttributes="Bold" 
+                           TextColor="#2A310E"/>
+                    <Label Text="Gerencie suas informações pessoais" 
+                           FontSize="16" 
+                           TextColor="#2A310E"/>
+                </StackLayout>
+
+                <!-- Messages -->
+                <Frame IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                       BackgroundColor="#FFE6E6" 
+                       CornerRadius="8" 
+                       Padding="15" 
+                       HasShadow="False">
+                    <Label Text="{Binding ErrorMessage}" 
+                           TextColor="Red" 
+                           FontSize="14" 
+                           HorizontalOptions="Center"/>
+                </Frame>
+
+                <Frame IsVisible="{Binding SuccessMessage, Converter={StaticResource StringToBoolConverter}}"
+                       BackgroundColor="#E6F7E6" 
+                       CornerRadius="8" 
+                       Padding="15" 
+                       HasShadow="False">
+                    <Label Text="{Binding SuccessMessage}" 
+                           TextColor="Green" 
+                           FontSize="14" 
+                           HorizontalOptions="Center"/>
+                </Frame>
+
+                <!-- Profile Form -->
+                <Frame BackgroundColor="White" 
+                       CornerRadius="12" 
+                       Padding="25" 
+                       HasShadow="True">
+                    <StackLayout Spacing="20">
+                        
+                        <!-- Name -->
+                        <StackLayout Spacing="8">
+                            <Label Text="Nome *" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#2A310E"/>
+                            <Entry Text="{Binding Name}" 
+                                   IsReadOnly="{Binding IsEditing, Converter={StaticResource InvertedBoolConverter}}"
+                                   BackgroundColor="{Binding IsEditing, Converter={StaticResource BoolToColorConverter}, ConverterParameter=White|#F5F5F5}"
+                                   TextColor="#2A310E"
+                                   Placeholder="Digite seu nome completo"
+                                   FontSize="16"/>
+                        </StackLayout>
+
+                        <!-- Email (Readonly) -->
+                        <StackLayout Spacing="8">
+                            <Label Text="Email" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#2A310E"/>
+                            <Entry Text="{Binding Email}" 
+                                   IsReadOnly="True"
+                                   BackgroundColor="#F5F5F5"
+                                   TextColor="#666666"
+                                   FontSize="16"/>
+                            <Label Text="Email não pode ser alterado" 
+                                   FontSize="12" 
+                                   TextColor="#999999"/>
+                        </StackLayout>
+
+                        <!-- Phone -->
+                        <StackLayout Spacing="8">
+                            <Label Text="Telefone" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#2A310E"/>
+                            <Entry Text="{Binding Phone}" 
+                                   IsReadOnly="{Binding IsEditing, Converter={StaticResource InvertedBoolConverter}}"
+                                   BackgroundColor="{Binding IsEditing, Converter={StaticResource BoolToColorConverter}, ConverterParameter=White|#F5F5F5}"
+                                   TextColor="#2A310E"
+                                   Placeholder="(11) 99999-9999"
+                                   FontSize="16"/>
+                        </StackLayout>
+
+                        <!-- Specialty -->
+                        <StackLayout Spacing="8">
+                            <Label Text="Especialidade" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#2A310E"/>
+                            <Entry Text="{Binding Specialty}" 
+                                   IsReadOnly="{Binding IsEditing, Converter={StaticResource InvertedBoolConverter}}"
+                                   BackgroundColor="{Binding IsEditing, Converter={StaticResource BoolToColorConverter}, ConverterParameter=White|#F5F5F5}"
+                                   TextColor="#2A310E"
+                                   Placeholder="Ex: Fisioterapia, Massagem..."
+                                   FontSize="16"/>
+                        </StackLayout>
+
+                        <!-- Address -->
+                        <StackLayout Spacing="8">
+                            <Label Text="Endereço" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#2A310E"/>
+                            <Editor Text="{Binding Address}" 
+                                    IsReadOnly="{Binding IsEditing, Converter={StaticResource InvertedBoolConverter}}"
+                                    BackgroundColor="{Binding IsEditing, Converter={StaticResource BoolToColorConverter}, ConverterParameter=White|#F5F5F5}"
+                                    TextColor="#2A310E"
+                                    Placeholder="Rua, número, bairro, cidade..."
+                                    FontSize="16"
+                                    HeightRequest="80"/>
+                        </StackLayout>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Action Buttons -->
+                <StackLayout Spacing="15">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        
+                        <!-- Edit/Cancel Button -->
+                        <Button Text="{Binding IsEditing, Converter={StaticResource BoolToTextConverter}, ConverterParameter=Cancelar|Editar}" 
+                                Command="{Binding StartEditingCommand}"
+                                IsVisible="{Binding IsEditing, Converter={StaticResource InvertedBoolConverter}}"
+                                BackgroundColor="#C97D5D" 
+                                TextColor="White" 
+                                FontSize="16" 
+                                FontAttributes="Bold"
+                                CornerRadius="12" 
+                                HeightRequest="50"/>
+
+                        <Button Text="Cancelar" 
+                                Command="{Binding CancelEditingCommand}"
+                                IsVisible="{Binding IsEditing}"
+                                BackgroundColor="#999999" 
+                                TextColor="White" 
+                                FontSize="16" 
+                                FontAttributes="Bold"
+                                CornerRadius="12" 
+                                HeightRequest="50"/>
+
+                        <!-- Save Button -->
+                        <Button Text="Salvar" 
+                                Command="{Binding SaveProfileCommand}"
+                                IsVisible="{Binding IsEditing}"
+                                BackgroundColor="#4CAF50" 
+                                TextColor="White" 
+                                FontSize="16" 
+                                FontAttributes="Bold"
+                                CornerRadius="12" 
+                                HeightRequest="50"/>
+                    </Grid>
+                </StackLayout>
+
+                <!-- Profile Stats -->
+                <StackLayout Spacing="15">
+                    <Label Text="Informações da Conta" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#2A310E"/>
+                    
+                    <Frame BackgroundColor="White" 
+                           CornerRadius="12" 
+                           Padding="20" 
+                           HasShadow="True">
+                        <StackLayout Spacing="15">
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="20" RowSpacing="15">
+                                
+                                <!-- Member Since -->
+                                <StackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                                    <Label Text="📅" FontSize="20" HorizontalOptions="Center"/>
+                                    <Label Text="Membro desde" FontSize="12" TextColor="#666666" HorizontalOptions="Center"/>
+                                    <Label Text="Janeiro 2024" FontSize="14" FontAttributes="Bold" TextColor="#2A310E" HorizontalOptions="Center"/>
+                                </StackLayout>
+                                
+                                <!-- Status -->
+                                <StackLayout Grid.Row="0" Grid.Column="1" Spacing="5">
+                                    <Label Text="✅" FontSize="20" HorizontalOptions="Center"/>
+                                    <Label Text="Status" FontSize="12" TextColor="#666666" HorizontalOptions="Center"/>
+                                    <Label Text="Ativo" FontSize="14" FontAttributes="Bold" TextColor="#4CAF50" HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Grid>
+                        </StackLayout>
+                    </Frame>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SistemaAPP.ViewModels"
+             xmlns:models="clr-namespace:SistemaAPP.Models"
+             x:Class="SistemaAPP.Views.SchedulePage"
+             x:DataType="viewmodels:ScheduleViewModel"
+             Title="Agenda"
+             BackgroundColor="#F8F8F8">
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding LoadAppointmentsCommand}">
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="20">
+                
+                <!-- Header -->
+                <StackLayout Spacing="10">
+                    <Label Text="📅 Agenda" 
+                           FontSize="24" 
+                           FontAttributes="Bold" 
+                           TextColor="#2A310E"/>
+                    <Label Text="Gerencie seus agendamentos" 
+                           FontSize="16" 
+                           TextColor="#2A310E"/>
+                </StackLayout>
+
+                <!-- Filter Buttons -->
+                <StackLayout Spacing="10">
+                    <Label Text="Filtros" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#2A310E"/>
+                    
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Button Text="Dia" 
+                                Command="{Binding SetFilterCommand}"
+                                CommandParameter="Dia"
+                                BackgroundColor="#9E9E9E"
+                                TextColor="White" 
+                                FontSize="14" 
+                                FontAttributes="Bold"
+                                CornerRadius="8" 
+                                HeightRequest="40">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding SelectedFilter}"
+                                             Value="Dia">
+                                    <Setter Property="BackgroundColor" Value="#C97D5D" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="Semana" 
+                                Command="{Binding SetFilterCommand}"
+                                CommandParameter="Semana"
+                                BackgroundColor="#9E9E9E"
+                                TextColor="White" 
+                                FontSize="14" 
+                                FontAttributes="Bold"
+                                CornerRadius="8" 
+                                HeightRequest="40">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding SelectedFilter}"
+                                             Value="Semana">
+                                    <Setter Property="BackgroundColor" Value="#C97D5D" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="Mês" 
+                                Command="{Binding SetFilterCommand}"
+                                CommandParameter="Mês"
+                                BackgroundColor="#9E9E9E"
+                                TextColor="White" 
+                                FontSize="14" 
+                                FontAttributes="Bold"
+                                CornerRadius="8" 
+                                HeightRequest="40">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding SelectedFilter}"
+                                             Value="Mês">
+                                    <Setter Property="BackgroundColor" Value="#C97D5D" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+                </StackLayout>
+
+                <!-- Date Picker -->
+                <StackLayout Spacing="10">
+                    <Label Text="Data Selecionada" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#2A310E"/>
+                    <DatePicker Date="{Binding SelectedDate}" 
+                                TextColor="#2A310E"
+                                BackgroundColor="White"
+                                FontSize="16"/>
+                </StackLayout>
+
+                <!-- Appointments List -->
+                <StackLayout Spacing="15">
+                    <Label Text="Agendamentos" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#2A310E"/>
+                    
+                    <CollectionView ItemsSource="{Binding FilteredAppointments}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:AppointmentDto">
+                                <Frame BackgroundColor="White" 
+                                       CornerRadius="12" 
+                                       Padding="15" 
+                                       Margin="0,5" 
+                                       HasShadow="True">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                        
+                                        <!-- Time -->
+                                        <Label Grid.Row="0" Grid.Column="0" 
+                                               Text="{Binding StartTime, StringFormat='{0:HH:mm}'}" 
+                                               FontSize="18" 
+                                               FontAttributes="Bold" 
+                                               TextColor="#C97D5D"
+                                               VerticalOptions="Center"/>
+                                        
+                                        <!-- Client Name -->
+                                        <Label Grid.Row="0" Grid.Column="1" 
+                                               Text="{Binding ClientName}" 
+                                               FontSize="16" 
+                                               FontAttributes="Bold" 
+                                               TextColor="#2A310E"
+                                               VerticalOptions="Center"
+                                               Margin="10,0,0,0"/>
+                                        
+                                        <!-- Status -->
+                                        <Frame Grid.Row="0" Grid.Column="2"
+                                               BackgroundColor="#C97D5D"
+                                               CornerRadius="4"
+                                               Padding="8,4"
+                                               HasShadow="False"
+                                               VerticalOptions="Center">
+                                            <Label Text="{Binding Status}"
+                                                   FontSize="12"
+                                                   TextColor="White" />
+                                        </Frame>
+                                        
+                                        <!-- Service -->
+                                        <Label Grid.Row="1" Grid.Column="1" 
+                                               Text="{Binding ServiceName}" 
+                                               FontSize="14" 
+                                               TextColor="#666666"
+                                               VerticalOptions="Center"
+                                               Margin="10,0,0,0"/>
+                                        
+                                        <!-- Price -->
+                                        <Label Grid.Row="1" Grid.Column="2" 
+                                               Text="{Binding ServicePrice, StringFormat='€ {0:F2}'}" 
+                                               FontSize="14" 
+                                               FontAttributes="Bold" 
+                                               TextColor="#2A310E"
+                                               VerticalOptions="Center"/>
+                                        
+                                        <!-- Duration -->
+                                        <Label Grid.Row="2" Grid.Column="1" 
+                                               Text="{Binding StartTime, StringFormat='{0:dd/MM/yyyy}'}" 
+                                               FontSize="12" 
+                                               TextColor="#999999"
+                                               VerticalOptions="Center"
+                                               Margin="10,0,0,0"/>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+
+                <!-- Empty State -->
+                <StackLayout IsVisible="{Binding FilteredAppointments.Count, Converter={StaticResource IntToBoolConverter}}"
+                             HorizontalOptions="Center" 
+                             VerticalOptions="Center"
+                             Spacing="20">
+                    <Label Text="📅" FontSize="48" HorizontalOptions="Center"/>
+                    <Label Text="Nenhum agendamento encontrado" 
+                           FontSize="16" 
+                           TextColor="#666666" 
+                           HorizontalOptions="Center"/>
+                    <Label Text="Tente alterar o filtro ou a data" 
+                           FontSize="14" 
+                           TextColor="#999999" 
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

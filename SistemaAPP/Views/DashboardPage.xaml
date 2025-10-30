@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SistemaAPP.ViewModels"
+             x:Class="SistemaAPP.Views.DashboardPage"
+             x:DataType="viewmodels:DashboardViewModel"
+             Title="Dashboard"
+             BackgroundColor="#F8F8F8">
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding LoadDashboardCommand}">
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="20">
+                
+                <!-- Header -->
+                <StackLayout Spacing="10">
+                    <Label Text="{Binding Greeting}" 
+                           FontSize="24" 
+                           FontAttributes="Bold" 
+                           TextColor="#2A310E"/>
+                    <Label Text="{Binding CurrentDate, StringFormat='{0:dddd, dd MMMM yyyy}'}" 
+                           FontSize="16" 
+                           TextColor="#2A310E"/>
+                </StackLayout>
+
+                <!-- Stats Cards -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="15" RowSpacing="15">
+                    
+                    <!-- Faturamento Mensal -->
+                    <Frame Grid.Row="0" Grid.Column="0" 
+                           BackgroundColor="White" 
+                           CornerRadius="12" 
+                           Padding="20" 
+                           HasShadow="True">
+                        <StackLayout Spacing="10">
+                            <Label Text="💰" FontSize="24" HorizontalOptions="Center"/>
+                            <Label Text="Faturamento Mensal" FontSize="14" FontAttributes="Bold" TextColor="#2A310E" HorizontalOptions="Center"/>
+                            <Label Text="{Binding MonthlyEarnings, StringFormat='€ {0:F2}'}" 
+                                   FontSize="18" FontAttributes="Bold" TextColor="#C97D5D" HorizontalOptions="Center"/>
+                        </StackLayout>
+                    </Frame>
+
+                    <!-- Próximos Agendamentos -->
+                    <Frame Grid.Row="0" Grid.Column="1" 
+                           BackgroundColor="White" 
+                           CornerRadius="12" 
+                           Padding="20" 
+                           HasShadow="True">
+                        <StackLayout Spacing="10">
+                            <Label Text="📅" FontSize="24" HorizontalOptions="Center"/>
+                            <Label Text="Próximos" FontSize="14" FontAttributes="Bold" TextColor="#2A310E" HorizontalOptions="Center"/>
+                            <Label Text="{Binding UpcomingAppointments}" 
+                                   FontSize="18" FontAttributes="Bold" TextColor="#C97D5D" HorizontalOptions="Center"/>
+                        </StackLayout>
+                    </Frame>
+
+                    <!-- Total de Agendamentos -->
+                    <Frame Grid.Row="1" Grid.Column="0" 
+                           BackgroundColor="White" 
+                           CornerRadius="12" 
+                           Padding="20" 
+                           HasShadow="True">
+                        <StackLayout Spacing="10">
+                            <Label Text="📊" FontSize="24" HorizontalOptions="Center"/>
+                            <Label Text="Total Agendamentos" FontSize="14" FontAttributes="Bold" TextColor="#2A310E" HorizontalOptions="Center"/>
+                            <Label Text="{Binding TotalAppointments}" 
+                                   FontSize="18" FontAttributes="Bold" TextColor="#C97D5D" HorizontalOptions="Center"/>
+                        </StackLayout>
+                    </Frame>
+
+                    <!-- Atualizar Card -->
+                    <Frame Grid.Row="1" Grid.Column="1" 
+                           BackgroundColor="White" 
+                           CornerRadius="12" 
+                           Padding="20" 
+                           HasShadow="True">
+                        <StackLayout Spacing="10">
+                            <Label Text="🔄" FontSize="24" HorizontalOptions="Center"/>
+                            <Label Text="Atualizar" FontSize="14" FontAttributes="Bold" TextColor="#2A310E" HorizontalOptions="Center"/>
+                            <Button Text="Atualizar" 
+                                    Command="{Binding LoadDashboardCommand}"
+                                    BackgroundColor="#C97D5D" 
+                                    TextColor="White" 
+                                    FontSize="12" 
+                                    FontAttributes="Bold"
+                                    CornerRadius="8" 
+                                    HeightRequest="30"/>
+                        </StackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Quick Actions -->
+                <StackLayout Spacing="15">
+                    <Label Text="Ações Rápidas" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#2A310E"/>
+                    
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <Button Text="📅 Agenda" 
+                                BackgroundColor="#C97D5D" 
+                                TextColor="White" 
+                                FontSize="14" 
+                                FontAttributes="Bold"
+                                CornerRadius="12" 
+                                HeightRequest="50"/>
+                        <Button Text="💰 Faturamento" 
+                                BackgroundColor="#C97D5D" 
+                                TextColor="White" 
+                                FontSize="14" 
+                                FontAttributes="Bold"
+                                CornerRadius="12" 
+                                HeightRequest="50"/>
+                    </Grid>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>
